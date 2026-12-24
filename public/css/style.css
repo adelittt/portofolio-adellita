@@ -3188,13 +3188,13 @@ body.is-loaded .hero-airy-visual {
 /* Stiker Nama Kanan Atas */
 .y2k-sticker-name {
   position: absolute;
-  top: 7%;
+  top: 4%;
   right: 2%;
   z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  line-height: 0.96;
+  line-height: 0.94;
   pointer-events: none;
   transform: rotate(2deg);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
@@ -3202,7 +3202,7 @@ body.is-loaded .hero-airy-visual {
 
 .y2k-sticker-name span {
   font-family: var(--font-sans);
-  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  font-size: clamp(1.2rem, 2vw, 1.72rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #f26397;
@@ -3218,7 +3218,12 @@ body.is-loaded .hero-airy-visual {
 
 .y2k-sticker-name span:nth-child(2) {
   color: #e382b6;
-  margin-right: 0.6rem;
+  margin-right: 0.55rem;
+}
+
+.y2k-sticker-name span:nth-child(3) {
+  color: #f26397;
+  margin-right: 0.15rem;
 }
 
 /* 2 Label Stiker Mini di Kiri */
