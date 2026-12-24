@@ -4,15 +4,39 @@
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 0. Animasi Masuk Halaman yang Smooth (Hero Entrance Choreography)
-  if (prefersReducedMotion) {
+  // 0. Cute Pastel Preloader & Animasi Masuk Halaman (Hero Entrance Choreography)
+  const preloader = document.getElementById('page-preloader');
+
+  function revealPage() {
+    if (document.body.classList.contains('is-loaded')) return;
+    if (preloader) {
+      preloader.classList.add('is-hidden');
+      preloader.setAttribute('aria-hidden', 'true');
+    }
     document.body.classList.add('is-loaded');
+  }
+
+  if (prefersReducedMotion || !preloader) {
+    revealPage();
   } else {
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        document.body.classList.add('is-loaded');
-      });
-    });
+    const startTime = Date.now();
+    const minDuration = 950;
+    const maxDuration = 2200;
+
+    function finishPreloader() {
+      const elapsed = Date.now() - startTime;
+      const wait = Math.max(0, minDuration - elapsed);
+      window.setTimeout(revealPage, wait);
+    }
+
+    if (document.readyState === 'complete') {
+      finishPreloader();
+    } else {
+      window.addEventListener('load', finishPreloader, { once: true });
+    }
+
+    // Pengaman agar halaman selalu terbuka meski aset eksternal lambat
+    window.setTimeout(revealPage, maxDuration);
   }
 
   // 1. Mode Gelap / Terang
