@@ -290,7 +290,7 @@ a {
    Ambient Orbs & Glass Surfaces
    ========================================================================== */
 .bg-ambient {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
@@ -2842,23 +2842,37 @@ a {
    + Floating Pill Navbar + Minimalist Glass Hero + Warm Cream About + Connect Card
    ========================================================================== */
 body {
+  position: relative;
   background-color: #f3eaf7;
   background-image:
-    radial-gradient(circle at 92% 8%, rgba(236, 134, 174, 0.42) 0%, transparent 42%),
-    radial-gradient(circle at 12% 52%, rgba(242, 229, 152, 0.42) 0%, transparent 44%),
-    radial-gradient(circle at 86% 78%, rgba(147, 179, 222, 0.45) 0%, transparent 46%),
-    radial-gradient(circle at 22% 14%, rgba(227, 198, 245, 0.55) 0%, transparent 50%);
-  background-attachment: fixed;
-  background-size: cover;
+    radial-gradient(ellipse 52% 24% at 92% 4%, rgba(236, 134, 174, 0.42) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 24% at 18% 8%, rgba(227, 198, 245, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 22% at 12% 24%, rgba(242, 229, 152, 0.42) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 24% at 86% 36%, rgba(147, 179, 222, 0.44) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 24% at 16% 52%, rgba(236, 134, 174, 0.36) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 24% at 88% 64%, rgba(242, 229, 152, 0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 24% at 20% 78%, rgba(227, 198, 245, 0.50) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 24% at 86% 90%, rgba(147, 179, 222, 0.44) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 20% at 18% 96%, rgba(236, 134, 174, 0.34) 0%, transparent 70%);
+  background-attachment: scroll;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 [data-theme="dark"] body {
   background-color: #13111c;
   background-image:
-    radial-gradient(circle at 90% 10%, rgba(168, 72, 112, 0.28) 0%, transparent 44%),
-    radial-gradient(circle at 14% 52%, rgba(145, 132, 74, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(72, 108, 162, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 20% 15%, rgba(92, 66, 122, 0.28) 0%, transparent 50%);
+    radial-gradient(ellipse 52% 24% at 90% 5%, rgba(168, 72, 112, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 24% at 20% 10%, rgba(92, 66, 122, 0.28) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 22% at 14% 26%, rgba(145, 132, 74, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 24% at 85% 38%, rgba(72, 108, 162, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 24% at 16% 54%, rgba(168, 72, 112, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 24% at 86% 68%, rgba(145, 132, 74, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 24% at 20% 82%, rgba(92, 66, 122, 0.26) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 24% at 84% 94%, rgba(72, 108, 162, 0.26) 0%, transparent 70%);
+  background-attachment: scroll;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 /* Floating Pill Navbar */
@@ -3617,7 +3631,7 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 }
 
 .colorful-decor-layer {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
@@ -3637,7 +3651,7 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 .decor-ht-1 {
   width: 120px;
   height: 120px;
-  top: 11%;
+  top: 4%;
   left: 3%;
   transform: rotate(-12deg);
   animation-duration: 9.5s;
@@ -3646,7 +3660,7 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 .decor-burst-1 {
   width: 150px;
   height: 134px;
-  top: 42%;
+  top: 24%;
   right: 2%;
   transform: rotate(10deg);
   animation-duration: 12s;
@@ -3656,7 +3670,7 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 .decor-ht-2 {
   width: 112px;
   height: 112px;
-  top: 56%;
+  top: 44%;
   left: 2%;
   transform: rotate(16deg);
   animation-duration: 10.5s;
@@ -3666,8 +3680,8 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 .decor-burst-2 {
   width: 138px;
   height: 124px;
-  bottom: 5%;
-  left: 8%;
+  top: 72%;
+  left: 6%;
   transform: rotate(-14deg);
   animation-duration: 13s;
   animation-delay: -2s;
@@ -3676,7 +3690,7 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 .decor-ht-3 {
   width: 102px;
   height: 102px;
-  top: 12%;
+  top: 8%;
   right: 5%;
   transform: rotate(18deg);
   animation-duration: 11s;
@@ -3686,8 +3700,8 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 .decor-burst-3 {
   width: 132px;
   height: 118px;
-  bottom: 7%;
-  right: 7%;
+  top: 86%;
+  right: 6%;
   transform: rotate(14deg);
   animation-duration: 10s;
   animation-delay: -4s;
@@ -3696,7 +3710,7 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 .decor-ht-4 {
   width: 92px;
   height: 92px;
-  bottom: 18%;
+  top: 60%;
   left: 46%;
   transform: rotate(-8deg);
   animation-duration: 12.5s;
@@ -3706,7 +3720,7 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 .decor-ht-5 {
   width: 84px;
   height: 84px;
-  top: 22%;
+  top: 16%;
   left: 43%;
   transform: rotate(12deg);
   animation-duration: 9s;
