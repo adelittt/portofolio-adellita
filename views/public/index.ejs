@@ -478,7 +478,7 @@
 
       <%
         const waDigits = String(profile.phone || '').replace(/[^0-9]/g, '');
-        const waUrl = waDigits ? `https://wa.me/${waDigits.startsWith('0') ? '62' + waDigits.slice(1) : waDigits}` : '#kontak-form';
+        const waUrl = waDigits ? `https://wa.me/${waDigits.startsWith('0') ? '62' + waDigits.slice(1) : waDigits}` : '#kontak';
         const githubHandle = profile.safeGithubUrl
           ? profile.safeGithubUrl.replace(/^https?:\/\/(www\.)?/i, '')
           : 'github.com/adelittt';
@@ -518,7 +518,7 @@
 
         <!-- 2. LinkedIn -->
         <a
-          href="<%= profile.safeLinkedinUrl || '#kontak-form' %>"
+          href="<%= profile.safeLinkedinUrl || '#kontak' %>"
           <% if (profile.safeLinkedinUrl) { %>target="_blank" rel="noopener noreferrer"<% } %>
           class="channel-card glass-paper js-glass-card reveal"
         >
@@ -581,83 +581,6 @@
             <span class="channel-handle"><%= profile.phone || '+62 823 1885 8010' %></span>
           </div>
         </a>
-      </div>
-
-      <!-- Kartu Kirim Pesan Langsung -->
-      <div class="direct-message-card glass-paper js-glass-card reveal" id="kontak-form">
-        <h3 class="dm-title">Kirim Pesan Langsung</h3>
-        <p class="dm-subtitle">
-          Punya ide proyek, tawaran magang, atau ingin diskusi? Tulis pesan di bawah dan akan langsung masuk ke inbox saya.
-        </p>
-
-        <%- include('../partials/flash', { flash: flash }) %>
-
-        <form action="/kontak" method="POST" class="form-stack" novalidate>
-          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
-
-          <div class="form-grid-3-pub">
-            <div class="form-group">
-              <label for="sender_name">Nama</label>
-              <input
-                type="text"
-                id="sender_name"
-                name="sender_name"
-                required
-                minlength="2"
-                maxlength="100"
-                placeholder="Nama lengkap / perusahaan"
-                value="<%= formValues.sender_name || '' %>"
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="sender_email">Email</label>
-              <input
-                type="email"
-                id="sender_email"
-                name="sender_email"
-                required
-                maxlength="120"
-                placeholder="nama@email.com"
-                value="<%= formValues.sender_email || '' %>"
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="subject">Subjek</label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                required
-                minlength="3"
-                maxlength="150"
-                placeholder="Topik pesan / magang"
-                value="<%= formValues.subject || '' %>"
-              />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="body">Pesan</label>
-            <textarea
-              id="body"
-              name="body"
-              rows="3"
-              required
-              minlength="10"
-              maxlength="2000"
-              placeholder="Ceritakan singkat kebutuhan, timeline, atau ide yang ingin dibahas..."
-            ><%= formValues.body || '' %></textarea>
-          </div>
-
-          <div class="dm-submit-row">
-            <button type="submit" class="btn btn-dark-pill">
-              <span aria-hidden="true">&#9992;</span>
-              <span>Kirim Pesan</span>
-            </button>
-          </div>
-        </form>
       </div>
     </div>
   </section>
