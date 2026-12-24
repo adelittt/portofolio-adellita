@@ -3013,13 +3013,21 @@ body.is-loaded .hero-airy-visual {
 }
 
 .hero-airy-name {
-  margin: 0 0 1.15rem;
+  margin: 0 0 0.55rem;
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 5.4vw, 4.4rem);
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.02em;
-  color: #291f3d;
+  color: #321f47;
+}
+
+.hero-airy-headline {
+  margin: 0 0 1rem;
+  font-size: clamp(1.02rem, 1.45vw, 1.18rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-accent);
 }
 
 [data-theme="dark"] .hero-airy-name {
