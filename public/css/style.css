@@ -3966,8 +3966,8 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
 }
 
 .channel-icon-box {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   background: #ffffff;
   border: 1px solid rgba(50, 31, 71, 0.08);
@@ -3975,6 +3975,14 @@ body.is-loaded .y2k-collage-stage:hover .y2k-bottom-sticker {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 6px;
+}
+
+.channel-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .channel-ext-arrow {
