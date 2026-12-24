@@ -7,6 +7,7 @@ const messageModel = require('../models/messageModel');
 const experienceModel = require('../models/experienceModel');
 const mediaModel = require('../models/mediaModel');
 const { isSafeHttpUrl, parsePositiveInt, validateContactForm } = require('../utils/validators');
+const { encodeProjectId, decodeProjectToken } = require('../utils/urlCodec');
 
 const UPLOADS_ROOT = path.resolve(__dirname, '..', 'uploads');
 const ALLOWED_MEDIA_FOLDERS = new Set(['profile', 'projects']);
@@ -120,6 +121,7 @@ async function renderHome(req, res, next) {
 
     const formattedProjects = projects.map((project) => ({
       ...project,
+      token: encodeProjectId(project.id),
       techList: project.technologies
         .split(',')
         .map((item) => item.trim())
@@ -187,7 +189,7 @@ async function submitContact(req, res, next) {
         subject: validation.data.subject,
         body: validation.data.body,
       };
-      return res.redirect('/#kontak');
+      return res.redirect('/kontak');
     }
 
     await messageModel.createMessage(validation.data);
@@ -196,7 +198,7 @@ async function submitContact(req, res, next) {
       type: 'success',
       message: 'Terima kasih! Pesan Anda berhasil dikirim dan akan segera saya balas.',
     };
-    return res.redirect('/#kontak');
+    return res.redirect('/kontak');
   } catch (err) {
     return next(err);
   }
@@ -266,6 +268,7 @@ async function renderProjectsList(req, res, next) {
 
     const formattedProjects = projects.map((project) => ({
       ...project,
+      token: encodeProjectId(project.id),
       techList: project.technologies
         .split(',')
         .map((item) => item.trim())
@@ -291,7 +294,8 @@ async function renderProjectsList(req, res, next) {
 
 async function renderProjectDetail(req, res, next) {
   try {
-    const id = parsePositiveInt(req.params.id);
+    const rawParam = String(req.params.id || '');
+    const id = decodeProjectToken(rawParam) || parsePositiveInt(rawParam);
     if (!id) {
       return res.status(404).send('Project tidak ditemukan.');
     }
@@ -329,10 +333,12 @@ async function renderProjectDetail(req, res, next) {
     }
 
     const currentIndex = allProjects.findIndex((p) => p.id === project.id);
-    const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
+    const prevProject = currentIndex > 0
+      ? { ...allProjects[currentIndex - 1], token: encodeProjectId(allProjects[currentIndex - 1].id) }
+      : null;
     const nextProject =
       currentIndex >= 0 && currentIndex < allProjects.length - 1
-        ? allProjects[currentIndex + 1]
+        ? { ...allProjects[currentIndex + 1], token: encodeProjectId(allProjects[currentIndex + 1].id) }
         : null;
 
     const descriptionLines = String(project.description || '')

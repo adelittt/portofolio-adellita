@@ -53,7 +53,7 @@
 <main class="project-detail-page">
   <div class="full-wrap detail-wrap">
     <div class="detail-topbar">
-      <a href="/#project" class="btn btn-sm btn-glass">&larr; Kembali ke Folder Project</a>
+      <a href="/project" class="btn btn-sm btn-glass">&larr; Kembali ke Folder Project</a>
       <span class="project-cat-tag"><%= activeCategory === 'all' ? 'Semua Kategori' : activeCategory %></span>
     </div>
 
@@ -141,7 +141,7 @@
                 </ul>
 
                 <div class="project-actions">
-                  <a href="/project/<%= project.id %>" class="btn btn-sm btn-primary">
+                  <a href="/project/<%= project.token %>" class="btn btn-sm btn-primary">
                     Detail Project &rarr;
                   </a>
                   <% if (project.safeDemoUrl) { %>

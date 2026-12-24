@@ -169,7 +169,7 @@
               Lihat GitHub &nearr;
             </a>
           <% } %>
-          <a href="/#kontak" class="btn btn-ghost">Diskusikan Project Ini</a>
+          <a href="/kontak" class="btn btn-ghost">Diskusikan Project Ini</a>
         </div>
       </article>
     </div>
@@ -177,7 +177,7 @@
     <!-- Navigasi Project Sebelumnya / Berikutnya -->
     <nav class="detail-pager" aria-label="Navigasi antar project">
       <% if (prevProject) { %>
-        <a href="/project/<%= prevProject.id %>" class="pager-card glass-panel">
+        <a href="/project/<%= prevProject.token %>" class="pager-card glass-panel">
           <span class="pager-label">&larr; Project Sebelumnya</span>
           <strong><%= prevProject.title %></strong>
         </a>
@@ -186,7 +186,7 @@
       <% } %>
 
       <% if (nextProject) { %>
-        <a href="/project/<%= nextProject.id %>" class="pager-card pager-next glass-panel">
+        <a href="/project/<%= nextProject.token %>" class="pager-card pager-next glass-panel">
           <span class="pager-label">Project Berikutnya &rarr;</span>
           <strong><%= nextProject.title %></strong>
         </a>

@@ -83,12 +83,88 @@
     });
   }
 
-  // 3. Scroll Progress Bar & Indikator Menu Aktif Saat Scroll
+  // 3. Scroll Progress Bar, Navigasi Clean URL (Tanpa #) & Indikator Menu Aktif
   const scrollProgress = document.getElementById('scroll-progress');
   const navLinks = Array.from(document.querySelectorAll('.nav-group-right-links .nav-link, .nav-group-center .nav-link'));
+  const SECTION_PATH_MAP = {
+    '/': 'beranda',
+    '/tentang': 'tentang',
+    '/project': 'project',
+    '/experience': 'experience',
+    '/skills': 'skills',
+    '/kontak': 'kontak',
+  };
+  const ID_TO_PATH = {
+    beranda: '/',
+    tentang: '/tentang',
+    project: '/project',
+    experience: '/experience',
+    skills: '/skills',
+    kontak: '/kontak',
+  };
   const sections = ['beranda', 'tentang', 'project', 'experience', 'skills', 'kontak']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
+  const isHomePage = sections.length > 0;
+
+  function scrollToSectionById(sectionId, instant) {
+    if (!sectionId || sectionId === 'beranda') {
+      window.scrollTo({ top: 0, behavior: instant || prefersReducedMotion ? 'auto' : 'smooth' });
+      return;
+    }
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: instant || prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  if (isHomePage) {
+    // Jika pengunjung datang lewat tautan lama /#project, bersihkan jadi /project
+    if (window.location.hash) {
+      const hashId = window.location.hash.replace(/^#/, '');
+      if (ID_TO_PATH[hashId]) {
+        window.history.replaceState(null, '', ID_TO_PATH[hashId]);
+        scrollToSectionById(hashId, true);
+      }
+    } else if (SECTION_PATH_MAP[window.location.pathname] && window.location.pathname !== '/') {
+      const initialId = SECTION_PATH_MAP[window.location.pathname];
+      window.setTimeout(() => scrollToSectionById(initialId, false), 120);
+    }
+
+    // Intercept klik tautan bagian halaman agar smooth scroll dengan URL bersih (tanpa #)
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href]');
+      if (!link || link.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      let targetUrl;
+      try {
+        targetUrl = new URL(link.getAttribute('href'), window.location.origin);
+      } catch {
+        return;
+      }
+
+      if (targetUrl.origin !== window.location.origin) return;
+
+      const mappedId = SECTION_PATH_MAP[targetUrl.pathname];
+      if (!mappedId) return;
+
+      event.preventDefault();
+      const cleanPath = ID_TO_PATH[mappedId];
+      if (window.location.pathname !== cleanPath || window.location.hash) {
+        window.history.pushState(null, '', cleanPath);
+      }
+      scrollToSectionById(mappedId, false);
+    });
+
+    window.addEventListener('popstate', () => {
+      const mappedId = SECTION_PATH_MAP[window.location.pathname];
+      if (mappedId) {
+        scrollToSectionById(mappedId, false);
+      }
+    });
+  }
 
   function updateScrollUI() {
     const scrollTop = window.scrollY || 0;
@@ -106,9 +182,10 @@
       }
     }
 
+    const activePath = ID_TO_PATH[activeId] || '/';
     navLinks.forEach((link) => {
       const href = link.getAttribute('href') || '';
-      link.classList.toggle('is-active', href === `/#${activeId}` || href === `#${activeId}`);
+      link.classList.toggle('is-active', href === activePath);
     });
   }
 
