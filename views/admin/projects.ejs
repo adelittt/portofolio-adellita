@@ -1,0 +1,95 @@
+<%- include('../partials/head', { pageTitle: pageTitle, extraCss: extraCss }) %>
+<%- include('../partials/adminNav', { activeMenu: 'projects' }) %>
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-page-header">
+      <div>
+        <h1>Kelola Project</h1>
+        <p class="muted-text">Tambah, ubah, atau hapus project beserta gambarnya.</p>
+      </div>
+      <a href="/admin/projects/tambah" class="btn btn-primary">+ Tambah Project</a>
+    </div>
+
+    <%- include('../partials/flash', { flash: flash }) %>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Gambar</th>
+              <th>Judul &amp; Ringkasan</th>
+              <th>Kategori</th>
+              <th>Teknologi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (projects.length === 0) { %>
+              <tr>
+                <td colspan="5" class="muted-text">Belum ada project. Klik "+ Tambah Project" untuk memulai.</td>
+              </tr>
+            <% } else { %>
+              <% projects.forEach(function(project) { %>
+                <tr>
+                  <td>
+                    <% if (project.image_path) { %>
+                      <img
+                        src="/media/projects/<%= encodeURIComponent(project.image_path) %>"
+                        alt="Thumbnail <%= project.title %>"
+                        class="table-thumb"
+                      />
+                    <% } else { %>
+                      <div class="table-thumb-empty">NO IMG</div>
+                    <% } %>
+                  </td>
+                  <td>
+                    <strong><%= project.title %></strong>
+                    <% if (project.featured) { %>
+                      <span class="badge-unread">Unggulan</span>
+                    <% } %>
+                    <span class="muted-small"><%= project.short_description %></span>
+                  </td>
+                  <td><%= project.category %></td>
+                  <td><span class="muted-small"><%= project.technologies %></span></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="/admin/projects/<%= project.id %>/edit" class="btn btn-sm btn-outline">Edit</a>
+                      <form
+                        action="/admin/projects/<%= project.id %>/hapus"
+                        method="POST"
+                        class="inline-form js-confirm-form"
+                        data-confirm-title="Hapus Project"
+                        data-confirm-message="Yakin ingin menghapus project '<%= project.title %>' beserta gambarnya? Tindakan ini tidak dapat dibatalkan."
+                      >
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                        <button type="submit" class="btn btn-sm btn-danger-outline">Hapus</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="modal-backdrop" id="confirm-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+  <div class="modal-dialog confirm-dialog">
+    <h3 class="modal-title" id="confirm-modal-title">Konfirmasi Hapus</h3>
+    <p class="muted-text" id="confirm-modal-message">Apakah Anda yakin ingin menghapus project ini?</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="confirm-cancel-btn">Batal</button>
+      <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

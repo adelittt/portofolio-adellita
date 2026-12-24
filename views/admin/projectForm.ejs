@@ -1,0 +1,254 @@
+<%- include('../partials/head', { pageTitle: pageTitle, extraCss: extraCss }) %>
+<%- include('../partials/adminNav', { activeMenu: 'projects' }) %>
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-page-header">
+      <div>
+        <h1><%= isEdit ? 'Edit Project' : 'Tambah Project Baru' %></h1>
+        <p class="muted-text">Lengkapi informasi project dan unggah gambar pratinjau (opsional, maks 2 MB).</p>
+      </div>
+      <a href="/admin/projects" class="btn btn-outline">&larr; Kembali ke Daftar Project</a>
+    </div>
+
+    <%- include('../partials/flash', { flash: flash }) %>
+
+    <section class="card">
+      <form
+        action="<%= isEdit ? '/admin/projects/' + project.id + '/edit' : '/admin/projects/tambah' %>"
+        method="POST"
+        enctype="multipart/form-data"
+        class="form-stack"
+      >
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="title">Judul Project</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              required
+              minlength="3"
+              maxlength="150"
+              value="<%= project.title || '' %>"
+              placeholder="Contoh: Sistem Manajemen Inventaris"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Kategori</label>
+            <input
+              type="text"
+              id="category"
+              name="category"
+              required
+              minlength="2"
+              maxlength="60"
+              value="<%= project.category || '' %>"
+              placeholder="Contoh: Web App, Backend & API, UI/UX"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="short_description">Deskripsi Singkat (tampil di kartu)</label>
+          <input
+            type="text"
+            id="short_description"
+            name="short_description"
+            required
+            minlength="10"
+            maxlength="260"
+            value="<%= project.short_description || '' %>"
+            placeholder="Ringkasan 1–2 kalimat tentang project"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Deskripsi Lengkap (tampil di modal detail)</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="5"
+            required
+            minlength="15"
+            maxlength="4000"
+            placeholder="Jelaskan masalah, solusi, arsitektur, dan hasil project..."
+          ><%= project.description || '' %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="technologies">Teknologi (pisahkan dengan koma)</label>
+          <input
+            type="text"
+            id="technologies"
+            name="technologies"
+            required
+            maxlength="255"
+            value="<%= project.technologies || '' %>"
+            placeholder="Node.js, Express.js, PostgreSQL, EJS"
+          />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="demo_url">Link Demo (Opsional)</label>
+            <input
+              type="url"
+              id="demo_url"
+              name="demo_url"
+              maxlength="255"
+              value="<%= project.demo_url || '' %>"
+              placeholder="https://demo.example.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="github_url">Link GitHub (Opsional)</label>
+            <input
+              type="url"
+              id="github_url"
+              name="github_url"
+              maxlength="255"
+              value="<%= project.github_url || '' %>"
+              placeholder="https://github.com/username/repo"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Gambar Project (JPG, PNG, WEBP — maks 2 MB)</label>
+          <div class="project-preview-box" id="project-image-preview">
+            <% if (project.image_path) { %>
+              <img
+                src="/media/projects/<%= encodeURIComponent(project.image_path) %>"
+                alt="Pratinjau gambar project"
+              />
+            <% } else { %>
+              <span class="muted-small">Belum ada gambar</span>
+            <% } %>
+          </div>
+          <input
+            type="file"
+            id="image"
+            name="image"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            data-preview-target="project-image-preview"
+          />
+          <span class="form-hint" id="image-preview-status">
+            <%= isEdit ? 'Biarkan kosong jika tidak ingin mengganti gambar saat ini.' : 'Pilih gambar untuk melihat pratinjau sebelum disimpan.' %>
+          </span>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" name="featured" <%= project.featured ? 'checked' : '' %> />
+          <span>Tandai sebagai Project Unggulan (tampil di urutan atas)</span>
+        </label>
+
+        <div>
+          <button type="submit" class="btn btn-primary">
+            <%= isEdit ? 'Simpan Perubahan' : 'Simpan Project' %>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <% if (isEdit) { %>
+      <section class="card mt-lg" id="galeri-dokumentasi">
+        <div class="card-top-row">
+          <div>
+            <h2 class="card-heading">Dokumentasi / Galeri Foto Project</h2>
+            <p class="muted-small">Foto-foto yang diunggah di sini akan tampil sebagai slider interaktif pada halaman detail project.</p>
+          </div>
+          <a href="/project/<%= project.id %>" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+            Lihat Halaman Detail ↗
+          </a>
+        </div>
+
+        <form
+          action="/admin/projects/<%= project.id %>/dokumentasi"
+          method="POST"
+          enctype="multipart/form-data"
+          class="form-stack mt-lg"
+        >
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="gallery_images">Pilih Foto Dokumentasi (bisa banyak sekaligus, maks 8 file, 2 MB/file)</label>
+              <input
+                type="file"
+                id="gallery_images"
+                name="gallery_images"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                multiple
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="caption">Keterangan / Caption (Opsional)</label>
+              <input
+                type="text"
+                id="caption"
+                name="caption"
+                maxlength="180"
+                placeholder="Contoh: Tampilan Dashboard Utama / Halaman Login"
+              />
+            </div>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary btn-sm">+ Unggah Foto Dokumentasi</button>
+          </div>
+        </form>
+
+        <% if (typeof gallery !== 'undefined' && gallery.length > 0) { %>
+          <div class="admin-gallery-grid mt-lg">
+            <% gallery.forEach(function(item) { %>
+              <div class="admin-gallery-item">
+                <img
+                  src="/media/projects/<%= encodeURIComponent(item.image_path) %>"
+                  alt="<%= item.caption || 'Dokumentasi project' %>"
+                />
+                <div class="admin-gallery-meta">
+                  <span class="muted-small"><%= item.caption || 'Tanpa keterangan' %></span>
+                  <form
+                    action="/admin/projects/<%= project.id %>/dokumentasi/<%= item.id %>/hapus"
+                    method="POST"
+                    class="inline-form js-confirm-form"
+                    data-confirm-title="Hapus Foto Dokumentasi"
+                    data-confirm-message="Yakin ingin menghapus foto dokumentasi ini?"
+                  >
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                    <button type="submit" class="btn btn-sm btn-danger-outline">Hapus</button>
+                  </form>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <p class="muted-text mt-lg">Belum ada foto dokumentasi tambahan. Unggah beberapa tangkapan layar agar tampil di slider detail project.</p>
+        <% } %>
+      </section>
+
+      <!-- Modal Konfirmasi Hapus Dokumentasi -->
+      <div class="modal-backdrop" id="confirm-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-dialog confirm-dialog">
+          <h3 class="modal-title" id="confirm-modal-title">Konfirmasi Hapus</h3>
+          <p class="muted-text" id="confirm-modal-message">Apakah Anda yakin ingin menghapus foto dokumentasi ini?</p>
+          <div class="confirm-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="confirm-cancel-btn">Batal</button>
+            <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Ya, Hapus</button>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

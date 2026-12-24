@@ -1,0 +1,91 @@
+<%- include('../partials/head', { pageTitle: pageTitle, extraCss: extraCss }) %>
+<%- include('../partials/adminNav', { activeMenu: 'dashboard' }) %>
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-page-header">
+      <div>
+        <h1>Dashboard Admin</h1>
+        <p class="muted-text">Masuk sebagai <strong><%= currentAdmin.username %></strong>. Kelola konten portofolio Anda dari sini.</p>
+      </div>
+      <a href="/admin/projects/tambah" class="btn btn-primary">+ Tambah Project</a>
+    </div>
+
+    <%- include('../partials/flash', { flash: flash }) %>
+
+    <section class="stats-grid" aria-label="Ringkasan statistik">
+      <div class="stat-card card">
+        <span class="stat-label">Total Project</span>
+        <strong class="stat-value"><%= stats.projectCount %></strong>
+        <a href="/admin/projects" class="text-link stat-link">Kelola Project &rarr;</a>
+      </div>
+
+      <div class="stat-card card">
+        <span class="stat-label">Total Pesan Masuk</span>
+        <strong class="stat-value"><%= stats.messageCount %></strong>
+        <a href="/admin/pesan" class="text-link stat-link">Lihat Semua Pesan &rarr;</a>
+      </div>
+
+      <div class="stat-card card">
+        <span class="stat-label">Pesan Belum Dibaca</span>
+        <strong class="stat-value stat-accent"><%= stats.unreadMessageCount %></strong>
+        <a href="/admin/pesan" class="text-link stat-link">Buka Kotak Masuk &rarr;</a>
+      </div>
+    </section>
+
+    <section class="admin-two-col">
+      <div class="card">
+        <div class="card-top-row">
+          <h2 class="card-heading">Project Terbaru</h2>
+          <a href="/admin/projects" class="text-link">Semua</a>
+        </div>
+        <% if (recentProjects.length === 0) { %>
+          <p class="muted-text">Belum ada project.</p>
+        <% } else { %>
+          <ul class="compact-list">
+            <% recentProjects.forEach(function(project) { %>
+              <li class="compact-item">
+                <div>
+                  <strong><%= project.title %></strong>
+                  <span class="muted-small"><%= project.category %></span>
+                </div>
+                <a href="/admin/projects/<%= project.id %>/edit" class="btn btn-sm btn-outline">Edit</a>
+              </li>
+            <% }); %>
+          </ul>
+        <% } %>
+      </div>
+
+      <div class="card">
+        <div class="card-top-row">
+          <h2 class="card-heading">Pesan Masuk Terbaru</h2>
+          <a href="/admin/pesan" class="text-link">Semua</a>
+        </div>
+        <% if (recentMessages.length === 0) { %>
+          <p class="muted-text">Belum ada pesan masuk.</p>
+        <% } else { %>
+          <ul class="compact-list">
+            <% recentMessages.forEach(function(msg) { %>
+              <li class="compact-item">
+                <div>
+                  <strong><%= msg.subject %></strong>
+                  <span class="muted-small">
+                    Dari <%= msg.sender_name %>
+                    <% if (!msg.is_read) { %>
+                      &middot; <span class="badge-unread">Baru</span>
+                    <% } %>
+                  </span>
+                </div>
+                <a href="/admin/pesan" class="btn btn-sm btn-ghost">Baca</a>
+              </li>
+            <% }); %>
+          </ul>
+        <% } %>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

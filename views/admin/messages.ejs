@@ -1,0 +1,84 @@
+<%- include('../partials/head', { pageTitle: pageTitle, extraCss: extraCss }) %>
+<%- include('../partials/adminNav', { activeMenu: 'pesan' }) %>
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-page-header">
+      <div>
+        <h1>Pesan Masuk</h1>
+        <p class="muted-text">Daftar pesan yang dikirim pengunjung melalui formulir kontak.</p>
+      </div>
+      <a href="/admin" class="btn btn-outline">&larr; Dashboard</a>
+    </div>
+
+    <%- include('../partials/flash', { flash: flash }) %>
+
+    <% if (messages.length === 0) { %>
+      <div class="empty-state">
+        <p>Belum ada pesan masuk.</p>
+      </div>
+    <% } else { %>
+      <div class="message-list">
+        <% messages.forEach(function(msg) { %>
+          <article class="card message-card <%= msg.is_read ? '' : 'is-unread' %>">
+            <div class="message-meta">
+              <div>
+                <h2 class="card-heading mb-xs"><%= msg.subject %></h2>
+                <span class="muted-small">
+                  Dari <strong><%= msg.sender_name %></strong>
+                  (<a href="mailto:<%= msg.sender_email %>" class="text-link"><%= msg.sender_email %></a>)
+                  &middot; <%= new Date(msg.created_at).toLocaleString('id-ID') %>
+                </span>
+              </div>
+              <div>
+                <% if (msg.is_read) { %>
+                  <span class="badge-read">Sudah Dibaca</span>
+                <% } else { %>
+                  <span class="badge-unread">Belum Dibaca</span>
+                <% } %>
+              </div>
+            </div>
+
+            <p class="message-body"><%= msg.body %></p>
+
+            <div class="table-actions">
+              <% if (!msg.is_read) { %>
+                <form action="/admin/pesan/<%= msg.id %>/baca" method="POST" class="inline-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                  <button type="submit" class="btn btn-sm btn-ghost">Tandai Sudah Dibaca</button>
+                </form>
+              <% } %>
+
+              <form
+                action="/admin/pesan/<%= msg.id %>/hapus"
+                method="POST"
+                class="inline-form js-confirm-form"
+                data-confirm-title="Hapus Pesan"
+                data-confirm-message="Yakin ingin menghapus pesan dari '<%= msg.sender_name %>'?"
+              >
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                <button type="submit" class="btn btn-sm btn-danger-outline">Hapus Pesan</button>
+              </form>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="modal-backdrop" id="confirm-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+  <div class="modal-dialog confirm-dialog">
+    <h3 class="modal-title" id="confirm-modal-title">Konfirmasi Hapus</h3>
+    <p class="muted-text" id="confirm-modal-message">Apakah Anda yakin ingin menghapus pesan ini?</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="confirm-cancel-btn">Batal</button>
+      <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

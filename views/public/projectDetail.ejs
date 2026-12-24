@@ -1,0 +1,200 @@
+<%- include('../partials/head', { pageTitle: pageTitle }) %>
+
+<div class="bg-ambient" aria-hidden="true">
+  <span class="ambient-orb orb-1"></span>
+  <span class="ambient-orb orb-2"></span>
+  <span class="ambient-orb orb-3"></span>
+</div>
+
+<!-- Kupu-Kupu Terbang & Overlay Membalik Buku -->
+<div class="butterfly-layer" aria-hidden="true">
+  <div class="butterfly bf-1">
+    <svg viewBox="0 0 120 100" class="bf-svg" fill="none">
+      <g class="wing-left">
+        <path d="M58 48 C44 18 12 10 8 34 C5 50 26 56 44 54 C24 58 14 78 30 86 C44 92 56 72 58 56 Z" fill="url(#bfDetailSage)" stroke="#9b8a76" stroke-width="1.2" />
+      </g>
+      <g class="wing-right">
+        <path d="M62 48 C76 18 108 10 112 34 C115 50 94 56 76 54 C96 58 106 78 90 86 C76 92 64 72 62 56 Z" fill="url(#bfDetailSage)" stroke="#9b8a76" stroke-width="1.2" />
+      </g>
+      <rect x="57.5" y="34" width="5" height="32" rx="2.5" fill="#5e614e" />
+      <defs>
+        <linearGradient id="bfDetailSage" x1="10" y1="14" x2="105" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#b4c89a" />
+          <stop offset="52%" stop-color="#f2c4cf" />
+          <stop offset="100%" stop-color="#d8c9a8" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="bf-sparkle">✦</span>
+  </div>
+  <div class="butterfly bf-2">
+    <svg viewBox="0 0 120 100" class="bf-svg" fill="none">
+      <g class="wing-left">
+        <path d="M58 48 C42 16 10 12 8 36 C6 52 28 57 45 55 C24 60 16 80 32 86 C45 90 56 70 58 55 Z" fill="url(#bfDetailPink)" stroke="#b67b8d" stroke-width="1.2" />
+      </g>
+      <g class="wing-right">
+        <path d="M62 48 C78 16 110 12 112 36 C114 52 92 57 75 55 C96 60 104 80 88 86 C75 90 64 70 62 55 Z" fill="url(#bfDetailPink)" stroke="#b67b8d" stroke-width="1.2" />
+      </g>
+      <rect x="57.5" y="34" width="5" height="32" rx="2.5" fill="#7c5d58" />
+      <defs>
+        <linearGradient id="bfDetailPink" x1="8" y1="16" x2="110" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f7e8d0" />
+          <stop offset="48%" stop-color="#f2b2c4" />
+          <stop offset="100%" stop-color="#e38da7" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="bf-sparkle">✧</span>
+  </div>
+</div>
+
+<%- include('../partials/publicNav', { profile: profile }) %>
+
+<main class="project-detail-page">
+  <div class="full-wrap detail-wrap">
+    <div class="detail-topbar">
+      <a href="/projects?kategori=<%= encodeURIComponent(project.category) %>" class="btn btn-sm btn-glass">&larr; Kembali ke <%= project.category %></a>
+      <span class="project-cat-tag"><%= project.category %></span>
+    </div>
+
+    <div class="detail-grid">
+      <!-- Kiri: Slider / Carousel Dokumentasi Foto Project -->
+      <section class="detail-gallery-col" aria-label="Dokumentasi foto project">
+        <div class="slider-shell glass-panel js-glass-card" id="project-slider" data-total="<%= slides.length %>">
+          <div class="slider-viewport" id="slider-viewport">
+            <div class="slider-track" id="slider-track">
+              <% slides.forEach(function(slide, idx) { %>
+                <figure class="slider-slide" data-index="<%= idx %>">
+                  <img
+                    src="<%= slide.url %>"
+                    alt="<%= slide.caption %>"
+                    class="<%= slide.isPlaceholder ? 'is-placeholder-img' : '' %>"
+                    loading="<%= idx === 0 ? 'eager' : 'lazy' %>"
+                  />
+                </figure>
+              <% }); %>
+            </div>
+
+            <% if (slides.length > 1) { %>
+              <button
+                type="button"
+                class="slider-arrow slider-prev"
+                id="slider-prev"
+                aria-label="Foto sebelumnya"
+              >
+                &lsaquo;
+              </button>
+              <button
+                type="button"
+                class="slider-arrow slider-next"
+                id="slider-next"
+                aria-label="Foto berikutnya"
+              >
+                &rsaquo;
+              </button>
+            <% } %>
+
+            <div class="slider-counter" id="slider-counter">
+              1 / <%= slides.length %>
+            </div>
+          </div>
+
+          <div class="slider-caption-bar">
+            <p class="slider-caption-text" id="slider-caption"><%= slides[0].caption %></p>
+          </div>
+
+          <% if (slides.length > 1) { %>
+            <div class="slider-thumbs" id="slider-thumbs" role="tablist" aria-label="Pilih foto dokumentasi">
+              <% slides.forEach(function(slide, idx) { %>
+                <button
+                  type="button"
+                  class="slider-thumb-btn <%= idx === 0 ? 'is-active' : '' %>"
+                  data-slide-index="<%= idx %>"
+                  data-caption="<%= slide.caption %>"
+                  role="tab"
+                  aria-selected="<%= idx === 0 ? 'true' : 'false' %>"
+                  aria-label="Tampilkan foto <%= idx + 1 %>"
+                >
+                  <img src="<%= slide.url %>" alt="Thumbnail <%= idx + 1 %>" />
+                </button>
+              <% }); %>
+            </div>
+          <% } %>
+        </div>
+      </section>
+
+      <!-- Kanan: Informasi & Detail Lengkap Project -->
+      <article class="detail-info-col glass-paper js-glass-card">
+        <span class="washi-tape washi-center" aria-hidden="true"></span>
+        <span class="section-kicker">DOKUMENTASI PROJECT</span>
+        <h1 class="detail-title"><%= project.title %></h1>
+        <p class="detail-short"><%= project.short_description %></p>
+
+        <div class="detail-section">
+          <h2>Deskripsi &amp; Ruang Lingkup</h2>
+          <div class="detail-desc-list">
+            <% project.descriptionLines.forEach(function(line) { %>
+              <p><%= line %></p>
+            <% }); %>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h2>Teknologi yang Digunakan</h2>
+          <ul class="tech-list">
+            <% project.techList.forEach(function(tech) { %>
+              <li class="tech-badge"><%= tech %></li>
+            <% }); %>
+          </ul>
+        </div>
+
+        <div class="detail-actions">
+          <% if (project.safeDemoUrl) { %>
+            <a
+              href="<%= project.safeDemoUrl %>"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Kunjungi Demo &nearr;
+            </a>
+          <% } %>
+          <% if (project.safeGithubUrl) { %>
+            <a
+              href="<%= project.safeGithubUrl %>"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-glass"
+            >
+              Lihat GitHub &nearr;
+            </a>
+          <% } %>
+          <a href="/#kontak" class="btn btn-ghost">Diskusikan Project Ini</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Navigasi Project Sebelumnya / Berikutnya -->
+    <nav class="detail-pager" aria-label="Navigasi antar project">
+      <% if (prevProject) { %>
+        <a href="/project/<%= prevProject.id %>" class="pager-card glass-panel">
+          <span class="pager-label">&larr; Project Sebelumnya</span>
+          <strong><%= prevProject.title %></strong>
+        </a>
+      <% } else { %>
+        <div></div>
+      <% } %>
+
+      <% if (nextProject) { %>
+        <a href="/project/<%= nextProject.id %>" class="pager-card pager-next glass-panel">
+          <span class="pager-label">Project Berikutnya &rarr;</span>
+          <strong><%= nextProject.title %></strong>
+        </a>
+      <% } %>
+    </nav>
+  </div>
+</main>
+
+<script src="/js/main.js" defer></script>
+</body>
+</html>

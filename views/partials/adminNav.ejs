@@ -1,0 +1,44 @@
+<header class="navbar admin-navbar">
+  <div class="container nav-inner">
+    <a href="/admin" class="brand-logo">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Panel Admin</span>
+    </a>
+
+    <nav class="nav-links" id="nav-menu" aria-label="Navigasi Admin">
+      <a href="/admin" class="nav-link <%= activeMenu === 'dashboard' ? 'is-active' : '' %>">Dashboard</a>
+      <a href="/admin/profil" class="nav-link <%= activeMenu === 'profil' ? 'is-active' : '' %>">Profil &amp; Skill</a>
+      <a href="/admin/projects" class="nav-link <%= activeMenu === 'projects' ? 'is-active' : '' %>">Project</a>
+      <a href="/admin/pesan" class="nav-link <%= activeMenu === 'pesan' ? 'is-active' : '' %>">Pesan Masuk</a>
+      <a href="/" class="nav-link" target="_blank" rel="noopener noreferrer">Lihat Website ↗</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="icon-btn"
+        aria-label="Ubah mode gelap atau terang"
+        title="Ubah Mode Gelap / Terang"
+      >
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+
+      <form action="/admin/logout" method="POST" class="inline-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button type="submit" class="btn btn-sm btn-danger-outline">Logout</button>
+      </form>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="icon-btn nav-hamburger"
+        aria-label="Buka menu navigasi admin"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+  </div>
+</header>

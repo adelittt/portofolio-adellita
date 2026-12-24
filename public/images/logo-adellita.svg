@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Logo Adellita">
+  <!-- 4 Kelopak Pastel -->
+  <!-- Atas: Pink Rose -->
+  <circle cx="60" cy="34" r="24" fill="#f26397" />
+  <!-- Bawah: Kuning Mentega -->
+  <circle cx="60" cy="86" r="24" fill="#eae583" />
+  <!-- Kiri: Lavender Pastel -->
+  <circle cx="34" cy="60" r="24" fill="#e3b5f7" />
+  <!-- Kanan: Biru Periwinkle -->
+  <circle cx="86" cy="60" r="24" fill="#8ba6d6" />
+
+  <!-- Lingkaran Putih Tengah -->
+  <circle cx="60" cy="60" r="25" fill="#ffffff" />
+
+  <!-- Huruf A Ungu Tua -->
+  <path
+    d="M60 44 L48 75 M60 44 L72 75 M52.2 64.5 L67.8 64.5"
+    stroke="#321f47"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

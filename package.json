@@ -1,0 +1,33 @@
+{
+  "name": "portfolio-express",
+  "version": "1.0.0",
+  "description": "Website Portofolio Profesional Interaktif dengan Panel Admin (Node.js, Express, PostgreSQL, EJS)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed:admin": "node scripts/seedAdmin.js"
+  },
+  "keywords": [
+    "portfolio",
+    "express",
+    "postgresql",
+    "ejs",
+    "admin-panel"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-pg-simple": "^9.0.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
+    "multer": "^2.5.0",
+    "pg": "^8.12.0"
+  }
+}

@@ -1,0 +1,8 @@
+<% if (typeof flash !== 'undefined' && flash && flash.message) { %>
+  <div
+    class="alert <%= flash.type === 'success' ? 'alert-success' : 'alert-error' %>"
+    role="alert"
+  >
+    <span><%= flash.message %></span>
+  </div>
+<% } %>

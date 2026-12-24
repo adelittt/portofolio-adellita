@@ -1,0 +1,726 @@
+<%- include('../partials/head', { pageTitle: pageTitle }) %>
+
+<!-- Latar Belakang Ambient Orbs Halus untuk Efek Glassmorphism -->
+<div class="bg-ambient" aria-hidden="true">
+  <span class="ambient-orb orb-1"></span>
+  <span class="ambient-orb orb-2"></span>
+  <span class="ambient-orb orb-3"></span>
+</div>
+
+<!-- Elemen Dekoratif Colorful: Halftone Dotted Stars & Spiky Starbursts -->
+<div class="colorful-decor-layer" aria-hidden="true">
+  <svg width="0" height="0" class="svg-defs-only">
+    <defs>
+      <pattern id="htPink" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="3.5" cy="3.5" r="2.2" fill="#f26397" />
+      </pattern>
+      <pattern id="htBlue" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="3.5" cy="3.5" r="2.2" fill="#7da7e8" />
+      </pattern>
+      <pattern id="htYellow" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="3.5" cy="3.5" r="2.2" fill="#e6dc55" />
+      </pattern>
+      <pattern id="htLavender" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="3.5" cy="3.5" r="2.2" fill="#c98cf2" />
+      </pattern>
+      <pattern id="htMint" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="3.5" cy="3.5" r="2.2" fill="#76c8a8" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- 1. Halftone Star Pink (Kiri Atas Hero) -->
+  <svg class="decor-el decor-ht-1" viewBox="0 0 140 140" fill="none">
+    <path d="M70 8 L88 50 L134 54 L99 84 L110 130 L70 105 L30 130 L41 84 L6 54 L52 50 Z" fill="url(#htPink)" opacity="0.72" />
+    <path d="M70 28 L82 56 L112 59 L89 79 L96 109 L70 93 L44 109 L51 79 L28 59 L58 56 Z" fill="#f792b9" opacity="0.48" />
+  </svg>
+
+  <!-- 2. Spiky Starburst Kuning (Kanan Tengah) -->
+  <svg class="decor-el decor-burst-1" viewBox="0 0 180 160" fill="none">
+    <path d="M84 8 L99 48 L112 26 L116 56 L154 32 L134 68 L160 72 L136 88 L172 106 L126 108 L138 134 L106 116 L108 152 L84 118 L72 142 L68 112 L42 138 L56 102 L28 108 L50 86 L10 82 L50 66 L36 52 L66 54 L46 28 L78 44 Z" fill="#eae583" opacity="0.65" />
+  </svg>
+
+  <!-- 3. Halftone Star Biru (Kiri Tengah) -->
+  <svg class="decor-el decor-ht-2" viewBox="0 0 140 140" fill="none">
+    <path d="M70 8 L88 50 L134 54 L99 84 L110 130 L70 105 L30 130 L41 84 L6 54 L52 50 Z" fill="url(#htBlue)" opacity="0.68" />
+    <path d="M70 28 L82 56 L112 59 L89 79 L96 109 L70 93 L44 109 L51 79 L28 59 L58 56 Z" fill="#9ebef0" opacity="0.45" />
+  </svg>
+
+  <!-- 4. Spiky Starburst Pink (Kiri Bawah) -->
+  <svg class="decor-el decor-burst-2" viewBox="0 0 180 160" fill="none">
+    <path d="M84 8 L99 48 L112 26 L116 56 L154 32 L134 68 L160 72 L136 88 L172 106 L126 108 L138 134 L106 116 L108 152 L84 118 L72 142 L68 112 L42 138 L56 102 L28 108 L50 86 L10 82 L50 66 L36 52 L66 54 L46 28 L78 44 Z" fill="#f586b4" opacity="0.52" />
+  </svg>
+
+  <!-- 5. Halftone Star Lavender (Kanan Atas) -->
+  <svg class="decor-el decor-ht-3" viewBox="0 0 140 140" fill="none">
+    <path d="M70 8 L88 50 L134 54 L99 84 L110 130 L70 105 L30 130 L41 84 L6 54 L52 50 Z" fill="url(#htLavender)" opacity="0.68" />
+    <path d="M70 28 L82 56 L112 59 L89 79 L96 109 L70 93 L44 109 L51 79 L28 59 L58 56 Z" fill="#dfb3fa" opacity="0.45" />
+  </svg>
+
+  <!-- 6. Spiky Starburst Mint (Kanan Bawah) -->
+  <svg class="decor-el decor-burst-3" viewBox="0 0 180 160" fill="none">
+    <path d="M84 8 L99 48 L112 26 L116 56 L154 32 L134 68 L160 72 L136 88 L172 106 L126 108 L138 134 L106 116 L108 152 L84 118 L72 142 L68 112 L42 138 L56 102 L28 108 L50 86 L10 82 L50 66 L36 52 L66 54 L46 28 L78 44 Z" fill="#9adbc2" opacity="0.55" />
+  </svg>
+
+  <!-- 7. Halftone Star Kuning (Bawah Tengah) -->
+  <svg class="decor-el decor-ht-4" viewBox="0 0 140 140" fill="none">
+    <path d="M70 8 L88 50 L134 54 L99 84 L110 130 L70 105 L30 130 L41 84 L6 54 L52 50 Z" fill="url(#htYellow)" opacity="0.72" />
+  </svg>
+
+  <!-- 8. Halftone Star Mint (Tengah Atas) -->
+  <svg class="decor-el decor-ht-5" viewBox="0 0 140 140" fill="none">
+    <path d="M70 8 L88 50 L134 54 L99 84 L110 130 L70 105 L30 130 L41 84 L6 54 L52 50 Z" fill="url(#htMint)" opacity="0.62" />
+  </svg>
+</div>
+
+<!-- Lapisan Animasi Kupu-Kupu Terbang (Pastel Sage-Pink & Rose-Pink) -->
+<div class="butterfly-layer" aria-hidden="true">
+  <!-- Kupu-Kupu 1: Sage-Pink -->
+  <div class="butterfly bf-1">
+    <svg viewBox="0 0 120 100" class="bf-svg" fill="none">
+      <g class="wing-left">
+        <path d="M58 48 C44 18 12 10 8 34 C5 50 26 56 44 54 C24 58 14 78 30 86 C44 92 56 72 58 56 Z" fill="url(#bfSageWing)" stroke="#9b8a76" stroke-width="1.2" />
+        <ellipse cx="28" cy="36" rx="9" ry="5" transform="rotate(-18 28 36)" fill="#f6ccd6" opacity="0.85" />
+        <circle cx="34" cy="70" r="6" fill="#f3c2cf" opacity="0.75" />
+      </g>
+      <g class="wing-right">
+        <path d="M62 48 C76 18 108 10 112 34 C115 50 94 56 76 54 C96 58 106 78 90 86 C76 92 64 72 62 56 Z" fill="url(#bfSageWing)" stroke="#9b8a76" stroke-width="1.2" />
+        <ellipse cx="92" cy="36" rx="9" ry="5" transform="rotate(18 92 36)" fill="#f6ccd6" opacity="0.85" />
+        <circle cx="86" cy="70" r="6" fill="#f3c2cf" opacity="0.75" />
+      </g>
+      <rect x="57.5" y="34" width="5" height="32" rx="2.5" fill="#5e614e" />
+      <path d="M59 35 C55 24 50 20 46 21 M61 35 C65 24 70 20 74 21" stroke="#5e614e" stroke-width="1.3" stroke-linecap="round" />
+      <defs>
+        <linearGradient id="bfSageWing" x1="10" y1="14" x2="105" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#b4c89a" />
+          <stop offset="52%" stop-color="#f2c4cf" />
+          <stop offset="100%" stop-color="#d8c9a8" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="bf-sparkle">✦</span>
+  </div>
+
+  <!-- Kupu-Kupu 2: Rose-Pink Pastel -->
+  <div class="butterfly bf-2">
+    <svg viewBox="0 0 120 100" class="bf-svg" fill="none">
+      <g class="wing-left">
+        <path d="M58 48 C42 16 10 12 8 36 C6 52 28 57 45 55 C24 60 16 80 32 86 C45 90 56 70 58 55 Z" fill="url(#bfPinkWing)" stroke="#b67b8d" stroke-width="1.2" />
+        <path d="M22 34 C32 28 44 35 48 44" stroke="#f9eef0" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+        <circle cx="24" cy="44" r="2.6" fill="#cf748e" />
+        <circle cx="31" cy="72" r="2.6" fill="#cf748e" />
+      </g>
+      <g class="wing-right">
+        <path d="M62 48 C78 16 110 12 112 36 C114 52 92 57 75 55 C96 60 104 80 88 86 C75 90 64 70 62 55 Z" fill="url(#bfPinkWing)" stroke="#b67b8d" stroke-width="1.2" />
+        <path d="M98 34 C88 28 76 35 72 44" stroke="#f9eef0" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+        <circle cx="96" cy="44" r="2.6" fill="#cf748e" />
+        <circle cx="89" cy="72" r="2.6" fill="#cf748e" />
+      </g>
+      <rect x="57.5" y="34" width="5" height="32" rx="2.5" fill="#7c5d58" />
+      <path d="M59 35 C55 24 50 20 46 21 M61 35 C65 24 70 20 74 21" stroke="#7c5d58" stroke-width="1.3" stroke-linecap="round" />
+      <defs>
+        <linearGradient id="bfPinkWing" x1="8" y1="16" x2="110" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f7e8d0" />
+          <stop offset="48%" stop-color="#f2b2c4" />
+          <stop offset="100%" stop-color="#e38da7" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="bf-sparkle">✧</span>
+  </div>
+
+  <!-- Kupu-Kupu 3: Mini Sage-Pink -->
+  <div class="butterfly bf-3">
+    <svg viewBox="0 0 120 100" class="bf-svg" fill="none">
+      <g class="wing-left">
+        <path d="M58 48 C44 18 12 10 8 34 C5 50 26 56 44 54 C24 58 14 78 30 86 C44 92 56 72 58 56 Z" fill="url(#bfMiniWing)" stroke="#9b8a76" stroke-width="1.2" />
+      </g>
+      <g class="wing-right">
+        <path d="M62 48 C76 18 108 10 112 34 C115 50 94 56 76 54 C96 58 106 78 90 86 C76 92 64 72 62 56 Z" fill="url(#bfMiniWing)" stroke="#9b8a76" stroke-width="1.2" />
+      </g>
+      <rect x="57.5" y="34" width="5" height="32" rx="2.5" fill="#6b6356" />
+      <defs>
+        <linearGradient id="bfMiniWing" x1="10" y1="14" x2="105" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f4c5d2" />
+          <stop offset="55%" stop-color="#c3d3a9" />
+          <stop offset="100%" stop-color="#f7e8d0" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="bf-sparkle">✦</span>
+  </div>
+</div>
+
+<%- include('../partials/publicNav', { profile: profile }) %>
+
+<!-- Indikator Progres Scroll -->
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<main class="scrapbook-page" id="scrapbook-app">
+  <!-- 1. HERO: AIRY MINIMALIST GLASS (1 LAYAR PENUH) -->
+  <section id="beranda" class="page-panel hero-airy-stage">
+    <div class="full-wrap hero-airy-wrap">
+      <div class="hero-airy-grid">
+        <!-- Kiri: Nama Besar Serif, Deskripsi, Tombol Pill -->
+        <div class="hero-airy-copy">
+          <h1 class="hero-airy-name"><%= profile.full_name %></h1>
+          <p class="hero-airy-desc"><%= profile.headline %>. <%= profile.bio %></p>
+
+          <div class="hero-airy-actions">
+            <a href="#project" class="btn btn-rose-pill">Lihat Project</a>
+            <a href="#kontak" class="btn btn-glass-pill">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <!-- Kanan: Komposisi Foto Y2K Pastel Collage (Foto Utama + Halftone Belakang + Stiker) -->
+        <div class="hero-airy-visual">
+          <div class="y2k-collage-stage">
+            <!-- Lapisan Belakang Kanan: Foto Halftone Monokrom -->
+            <div class="y2k-photo-back" aria-hidden="true">
+              <% if (profile.photo_path) { %>
+                <img
+                  src="/media/profile/<%= encodeURIComponent(profile.photo_path) %>"
+                  alt=""
+                  class="y2k-photo-halftone-img"
+                />
+              <% } else { %>
+                <div class="hero-photo-fallback">
+                  <span><%= profile.full_name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() %></span>
+                </div>
+              <% } %>
+              <span class="y2k-halftone-dots"></span>
+            </div>
+
+            <!-- Lapisan Depan Kiri: Foto Utama Berbingkai Gradien Pastel -->
+            <div class="y2k-photo-main js-glass-card">
+              <div class="y2k-photo-main-inner">
+                <% if (profile.photo_path) { %>
+                  <img
+                    src="/media/profile/<%= encodeURIComponent(profile.photo_path) %>"
+                    alt="Foto profil <%= profile.full_name %>"
+                    class="y2k-photo-main-img"
+                  />
+                <% } else { %>
+                  <div class="hero-photo-fallback" aria-label="Inisial <%= profile.full_name %>">
+                    <span><%= profile.full_name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() %></span>
+                  </div>
+                <% } %>
+              </div>
+            </div>
+
+            <!-- Stiker Nama Kanan Atas -->
+            <div class="y2k-sticker-name" aria-hidden="true">
+              <span>Adellita</span>
+              <span>Meliana</span>
+            </div>
+
+            <!-- 2 Label Stiker Mini di Kiri -->
+            <div class="y2k-tag-stack" aria-hidden="true">
+              <span class="y2k-tag y2k-tag-yellow">sistem informasi</span>
+              <span class="y2k-tag y2k-tag-blue">esa unggul &bull; 3.70</span>
+            </div>
+
+            <!-- Stiker Bawah Kiri -->
+            <div class="y2k-bottom-sticker" aria-hidden="true">adellita</div>
+
+            <!-- Stiker Bintang 4-Sudut & Bintang Polka -->
+            <svg class="y2k-star y2k-star-yellow" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z" fill="#eae583" stroke="#321f47" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <svg class="y2k-star y2k-star-pink" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z" fill="#f7a8c4" stroke="#321f47" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <svg class="y2k-star y2k-star-blue-big" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 4 L39.5 22.5 L59.5 24 L44 37 L49 56.5 L32 45.8 L15 56.5 L20 37 L4.5 24 L24.5 22.5 Z" fill="#a8c2ec" stroke="#321f47" stroke-width="2.2" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TENTANG SAYA (KARTU GLASS WARM CREAM) -->
+  <section id="tentang" class="page-panel editorial-about">
+    <div class="full-wrap panel-inner">
+      <article class="about-butter-card glass-butter js-glass-card reveal">
+        <div class="about-butter-grid">
+          <div class="about-butter-left">
+            <h2 class="about-butter-title">Tentang Saya</h2>
+            <p class="about-butter-bio"><%= profile.bio %></p>
+            <% if (profile.education) { %>
+              <p class="about-butter-meta"><%= profile.education %></p>
+            <% } %>
+          </div>
+
+          <div class="about-butter-right">
+            <h3 class="about-butter-sub">Keahlian Utama</h3>
+            <p class="about-butter-tags">
+              <%
+                const topSkills = skillGroups.flatMap(g => g.items.slice(0, 2).map(s => s.name)).slice(0, 8);
+              %>
+              <%= topSkills.join(' · ') %>
+            </p>
+            <div class="about-butter-contact-mini">
+              <span><%= profile.location || 'Tangerang' %></span>
+              <span>&middot;</span>
+              <a href="mailto:<%= profile.email %>" class="text-link"><%= profile.email %></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. PROJECT (FOLDER KACA INTERAKTIF PER KATEGORI) -->
+  <section id="project" class="page-panel projects-section">
+    <div class="full-wrap panel-inner">
+      <div class="projects-folder-header reveal">
+        <div class="folder-kicker-row">
+          <span class="folder-kicker-dot" aria-hidden="true"></span>
+          <span class="section-kicker">KARYA &amp; PROJECT</span>
+        </div>
+        <h2 class="section-title editorial-heading">Folder Project</h2>
+        <p class="section-subtitle">
+          Pilih folder kategori di bawah untuk membuka halaman daftar proyek beserta dokumentasi lengkapnya.
+        </p>
+      </div>
+
+      <% if (projectFolders.length === 0) { %>
+        <div class="empty-state glass-panel reveal">
+          <p>Belum ada project yang ditampilkan.</p>
+        </div>
+      <% } else { %>
+        <div class="folders-grid reveal">
+          <% projectFolders.forEach(function(folder) { %>
+            <a
+              href="/projects?kategori=<%= encodeURIComponent(folder.category) %>"
+              class="glass-folder-card folder-tone-<%= folder.tone %> reveal"
+              aria-label="Buka folder <%= folder.category %> (<%= folder.count %> proyek)"
+            >
+              <div class="folder-back-shell" aria-hidden="true"></div>
+
+              <div class="folder-peeks" aria-hidden="true">
+                <% folder.previews.forEach(function(item, pIdx) { %>
+                  <div class="folder-peek-card peek-pos-<%= pIdx %>">
+                    <img src="<%= item.image %>" alt="" loading="lazy" />
+                  </div>
+                <% }); %>
+              </div>
+
+              <div class="folder-front-glass">
+                <div class="folder-front-meta">
+                  <span class="folder-count-label"><%= folder.count %> PROYEK</span>
+                  <h3 class="folder-cat-name"><%= folder.category %></h3>
+                </div>
+                <span class="folder-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+            </a>
+          <% }); %>
+        </div>
+
+        <div class="folders-footer-cta reveal">
+          <a href="/projects" class="btn btn-glass">Lihat Semua Project (<%= projects.length %>) &rarr;</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- 4. EXPERIENCE (EDUCATION & ORGANIZATION) -->
+  <section id="experience" class="page-panel experience-section">
+    <div class="full-wrap panel-inner">
+      <div class="exp-header reveal">
+        <h2 class="exp-main-title">Experience</h2>
+        <p class="exp-main-subtitle">
+          Pendidikan, pengalaman organisasi, kepanitiaan, dan perjalanan saya dari awal kuliah sampai sekarang.
+        </p>
+      </div>
+
+      <!-- Education Card (Horizontal 3 Kolom) -->
+      <div class="exp-block reveal">
+        <h3 class="exp-sub-title">Education</h3>
+
+        <article class="edu-card glass-panel js-glass-card">
+          <div class="edu-logo-col">
+            <img
+              src="/images/ueu-logo.png"
+              alt="Logo Universitas Esa Unggul"
+              class="edu-logo-img"
+              width="120"
+              height="120"
+            />
+          </div>
+
+          <div class="edu-info-col">
+            <span class="edu-period">NOVEMBER 2024 &ndash; SEKARANG</span>
+            <h4 class="edu-campus">Universitas Esa Unggul</h4>
+            <p class="edu-major">S1 Sistem Informasi &middot; Fakultas Ilmu Komputer &middot; Jakarta</p>
+            <div class="edu-courses" aria-label="Mata kuliah relevan">
+              <span class="edu-course-chip">Struktur Data</span>
+              <span class="edu-course-chip">PBO</span>
+              <span class="edu-course-chip">Basis Data</span>
+              <span class="edu-course-chip">Pemrograman Web</span>
+              <span class="edu-course-chip">Sistem Informasi Enterprise</span>
+              <span class="edu-course-chip">Manajemen Sumber Daya Informasi</span>
+              <span class="edu-course-chip">Manajemen Proyek SI</span>
+            </div>
+          </div>
+
+          <div class="edu-gpa-col">
+            <span class="edu-gpa-label">INDEKS PRESTASI</span>
+            <div class="edu-gpa-value">
+              <strong>3.70</strong>
+              <span>/ 4.00</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Organization List -->
+      <div class="exp-block reveal">
+        <div class="exp-sub-row">
+          <h3 class="exp-sub-title">Organization</h3>
+          <span class="exp-count"><%= organizations.length %></span>
+        </div>
+
+        <div class="org-list">
+          <% organizations.forEach(function(org, index) { %>
+            <article class="org-card glass-paper js-glass-card reveal">
+              <div class="org-card-head">
+                <div>
+                  <span class="org-period"><%= org.period %></span>
+                  <h4 class="org-role"><%= org.title %></h4>
+                  <p class="org-name">
+                    <%= org.organization %><% if (org.location) { %> &middot; <%= org.location %><% } %>
+                  </p>
+                </div>
+                <span class="project-number"><%= String(index + 1).padStart(2, '0') %></span>
+              </div>
+
+              <% if (org.bulletList.length > 0) { %>
+                <ul class="org-bullets">
+                  <% org.bulletList.forEach(function(point) { %>
+                    <li><%= point %></li>
+                  <% }); %>
+                </ul>
+              <% } %>
+
+              <% if (org.highlightList.length > 0) { %>
+                <ul class="tech-list org-tags" aria-label="Program kerja terkait">
+                  <% org.highlightList.forEach(function(tag) { %>
+                    <li class="tech-badge"><%= tag %></li>
+                  <% }); %>
+                </ul>
+              <% } %>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SKILLS & STACK -->
+  <section id="skills" class="page-panel skills-section">
+    <div class="full-wrap panel-inner">
+      <div class="skills-showcase reveal">
+        <div class="skills-header-row">
+          <div>
+            <h2 class="skills-main-title">Skills &amp; stack.</h2>
+            <p class="skills-main-subtitle">
+              Teknologi, perangkat, dan keahlian yang saya gunakan sehari-hari untuk membangun aplikasi web dan menganalisis sistem.
+            </p>
+          </div>
+          <span class="skills-code-mark" aria-hidden="true">&lt;/&gt;</span>
+        </div>
+
+        <% if (skillGroups.length === 0) { %>
+          <p class="muted-text">Belum ada data skill.</p>
+        <% } else { %>
+          <div class="skills-cards-grid">
+            <% skillGroups.forEach(function(group) { %>
+              <article class="skill-category-card glass-paper js-glass-card reveal">
+                <h3 class="skill-cat-title"><%= group.category %></h3>
+                <p class="skill-cat-desc"><%= group.description %></p>
+
+                <ul class="skill-pill-list" aria-label="Daftar skill <%= group.category %>">
+                  <% group.items.forEach(function(skill) { %>
+                    <li class="skill-pill"><%= skill.name %></li>
+                  <% }); %>
+                </ul>
+
+                <div class="skill-icon-strip" aria-hidden="true">
+                  <% group.items.forEach(function(skill) { %>
+                    <span class="skill-mini-icon tone-<%= skill.badge.tone %>" title="<%= skill.name %>">
+                      <%= skill.badge.label %>
+                    </span>
+                  <% }); %>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. KONTAK (4 KARTU SALURAN + KIRIM PESAN LANGSUNG) -->
+  <section id="kontak" class="page-panel contact-section">
+    <div class="full-wrap panel-inner">
+      <div class="contact-header-row reveal">
+        <div>
+          <h2 class="contact-main-title">Contact</h2>
+          <p class="contact-main-subtitle">
+            Terbuka untuk magang, freelance, dan kolaborasi. Pilih cara yang paling nyaman.
+          </p>
+        </div>
+        <!-- Aksen panah melengkung elegan -->
+        <svg class="contact-doodle-arrow" viewBox="0 0 120 64" fill="none" aria-hidden="true">
+          <path d="M8 52 C42 52 58 28 46 16 C36 6 24 20 34 32 C46 46 82 36 108 16" stroke="#8ba6d6" stroke-width="3" stroke-linecap="round" />
+          <path d="M96 14 L110 14 L106 28" stroke="#8ba6d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <%
+        const waDigits = String(profile.phone || '').replace(/[^0-9]/g, '');
+        const waUrl = waDigits ? `https://wa.me/${waDigits.startsWith('0') ? '62' + waDigits.slice(1) : waDigits}` : '#kontak-form';
+        const githubHandle = profile.safeGithubUrl
+          ? profile.safeGithubUrl.replace(/^https?:\/\/(www\.)?/i, '')
+          : 'github.com/adelittt';
+        const linkedinHandle = profile.safeLinkedinUrl
+          ? profile.safeLinkedinUrl.replace(/^https?:\/\/(www\.)?linkedin\.com\//i, '')
+          : 'Tambahkan di Panel Admin';
+      %>
+
+      <!-- 4 Kartu Saluran Kontak -->
+      <div class="contact-channels-grid">
+        <!-- 1. Email -->
+        <article class="channel-card glass-paper js-glass-card reveal">
+          <div class="channel-card-top">
+            <span class="channel-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M3 7.5V17a1.5 1.5 0 0 0 1.5 1.5h2V11l5.5 4.2L17.5 11v7.5h2A1.5 1.5 0 0 0 21 17V7.5a2 2 0 0 0-3.2-1.6L12 10.3 6.2 5.9A2 2 0 0 0 3 7.5Z" fill="#ea4335"/>
+                <path d="M3 7.5V17a1.5 1.5 0 0 0 1.5 1.5h2V11L3 8.3Z" fill="#4285f4"/>
+                <path d="M21 7.5V17a1.5 1.5 0 0 1-1.5 1.5h-2V11l3.5-2.7Z" fill="#34a853"/>
+                <path d="M17.5 11V6.1l.3-.2A2 2 0 0 1 21 7.5v.8L17.5 11Z" fill="#fbbc05"/>
+              </svg>
+            </span>
+            <a href="mailto:<%= profile.email %>" class="channel-ext-arrow" aria-label="Kirim email ke <%= profile.email %>">&nearr;</a>
+          </div>
+          <h3 class="channel-title">Email</h3>
+          <p class="channel-desc">Saluran utama untuk penawaran magang, proyek, dan kerja sama.</p>
+          <div class="channel-footer">
+            <span class="channel-handle"><%= profile.email %></span>
+            <button
+              type="button"
+              class="copy-pill-btn js-copy-email"
+              data-copy-text="<%= profile.email %>"
+            >
+              Salin
+            </button>
+          </div>
+        </article>
+
+        <!-- 2. LinkedIn -->
+        <a
+          href="<%= profile.safeLinkedinUrl || '#kontak-form' %>"
+          <% if (profile.safeLinkedinUrl) { %>target="_blank" rel="noopener noreferrer"<% } %>
+          class="channel-card glass-paper js-glass-card reveal"
+        >
+          <div class="channel-card-top">
+            <span class="channel-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="4" fill="#0a66c2"/>
+                <path d="M7.5 10v6.5M7.5 7.2v.3M11.2 16.5V10m0 2.1c.5-1.2 1.6-2.1 3-2.1 1.8 0 2.8 1.2 2.8 3.2v3.3" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="channel-ext-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <h3 class="channel-title">LinkedIn</h3>
+          <p class="channel-desc">Koneksi profesional dan rekam jejak karier.</p>
+          <div class="channel-footer">
+            <span class="channel-handle"><%= linkedinHandle %></span>
+          </div>
+        </a>
+
+        <!-- 3. GitHub -->
+        <a
+          href="<%= profile.safeGithubUrl || 'https://github.com/adelittt' %>"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="channel-card glass-paper js-glass-card reveal"
+        >
+          <div class="channel-card-top">
+            <span class="channel-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#24292f">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+              </svg>
+            </span>
+            <span class="channel-ext-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <h3 class="channel-title">GitHub</h3>
+          <p class="channel-desc">Kode sumber proyek dan kontribusi terbuka.</p>
+          <div class="channel-footer">
+            <span class="channel-handle"><%= githubHandle %></span>
+          </div>
+        </a>
+
+        <!-- 4. WhatsApp -->
+        <a
+          href="<%= waUrl %>"
+          <% if (waDigits) { %>target="_blank" rel="noopener noreferrer"<% } %>
+          class="channel-card glass-paper js-glass-card reveal"
+        >
+          <div class="channel-card-top">
+            <span class="channel-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <circle cx="12" cy="12" r="10" fill="#25d366"/>
+                <path d="M9.4 8.5c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4l-1.8-.9c-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9Z" fill="#ffffff"/>
+              </svg>
+            </span>
+            <span class="channel-ext-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <h3 class="channel-title">WhatsApp</h3>
+          <p class="channel-desc">Respons paling cepat. Bisa on-site Jabodetabek atau remote.</p>
+          <div class="channel-footer">
+            <span class="channel-handle"><%= profile.phone || '+62 823 1885 8010' %></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Kartu Kirim Pesan Langsung -->
+      <div class="direct-message-card glass-paper js-glass-card reveal" id="kontak-form">
+        <h3 class="dm-title">Kirim Pesan Langsung</h3>
+        <p class="dm-subtitle">
+          Punya ide proyek, tawaran magang, atau ingin diskusi? Tulis pesan di bawah dan akan langsung masuk ke inbox saya.
+        </p>
+
+        <%- include('../partials/flash', { flash: flash }) %>
+
+        <form action="/kontak" method="POST" class="form-stack" novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+          <div class="form-grid-3-pub">
+            <div class="form-group">
+              <label for="sender_name">Nama</label>
+              <input
+                type="text"
+                id="sender_name"
+                name="sender_name"
+                required
+                minlength="2"
+                maxlength="100"
+                placeholder="Nama lengkap / perusahaan"
+                value="<%= formValues.sender_name || '' %>"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="sender_email">Email</label>
+              <input
+                type="email"
+                id="sender_email"
+                name="sender_email"
+                required
+                maxlength="120"
+                placeholder="nama@email.com"
+                value="<%= formValues.sender_email || '' %>"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subjek</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                required
+                minlength="3"
+                maxlength="150"
+                placeholder="Topik pesan / magang"
+                value="<%= formValues.subject || '' %>"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="body">Pesan</label>
+            <textarea
+              id="body"
+              name="body"
+              rows="3"
+              required
+              minlength="10"
+              maxlength="2000"
+              placeholder="Ceritakan singkat kebutuhan, timeline, atau ide yang ingin dibahas..."
+            ><%= formValues.body || '' %></textarea>
+          </div>
+
+          <div class="dm-submit-row">
+            <button type="submit" class="btn btn-dark-pill">
+              <span aria-hidden="true">&#9992;</span>
+              <span>Kirim Pesan</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER ELEGAN GLASS -->
+<footer class="site-footer">
+  <div class="full-wrap footer-shell">
+    <div class="footer-glass-box glass-panel">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <a href="#beranda" class="brand-logo" aria-label="Kembali ke atas">
+            <img src="/images/logo-adellita.svg" alt="Logo Adellita" width="32" height="32" />
+            <span class="brand-logo-serif">Adellita</span>
+          </a>
+          <p class="footer-tagline">
+            <%= profile.headline %> &mdash; merancang solusi digital yang rapi, tenang digunakan, dan bermanfaat.
+          </p>
+        </div>
+
+        <nav class="footer-nav-col" aria-label="Navigasi Footer">
+          <h3 class="footer-col-title">Navigasi</h3>
+          <div class="footer-nav-links">
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#project">Project</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#kontak">Kontak</a>
+          </div>
+        </nav>
+
+        <div class="footer-social-col">
+          <h3 class="footer-col-title">Kontak &amp; Tautan</h3>
+          <div class="footer-nav-links">
+            <a href="mailto:<%= profile.email %>"><%= profile.email %></a>
+            <% if (profile.phone) { %>
+              <span><%= profile.phone %></span>
+            <% } %>
+            <% if (profile.safeGithubUrl) { %>
+              <a href="<%= profile.safeGithubUrl %>" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            <% } %>
+            <% if (profile.safeLinkedinUrl) { %>
+              <a href="<%= profile.safeLinkedinUrl %>" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            <% } %>
+            <% if (profile.safeInstagramUrl) { %>
+              <a href="<%= profile.safeInstagramUrl %>" target="_blank" rel="noopener noreferrer">Instagram &nearr;</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <p>&copy; <%= new Date().getFullYear() %> <%= profile.full_name %>. Hak cipta dilindungi.</p>
+        <a href="#beranda" class="footer-top-btn">Kembali ke atas &uarr;</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<%- include('../partials/head', { pageTitle: pageTitle, extraCss: extraCss }) %>
+<%- include('../partials/adminNav', { activeMenu: 'profil' }) %>
+
+<main class="admin-main">
+  <div class="container admin-stack">
+    <div class="admin-page-header">
+      <div>
+        <h1>Edit Profil, Foto, Skill &amp; Kontak</h1>
+        <p class="muted-text">Perubahan yang disimpan akan langsung tampil di halaman publik.</p>
+      </div>
+      <a href="/admin" class="btn btn-outline">&larr; Dashboard</a>
+    </div>
+
+    <%- include('../partials/flash', { flash: flash }) %>
+
+    <!-- 1. Edit Foto Profil dengan Pratinjau -->
+    <section class="card">
+      <h2 class="card-heading">Foto Profil</h2>
+      <form
+        action="/admin/profil/foto"
+        method="POST"
+        enctype="multipart/form-data"
+        class="photo-upload-layout"
+      >
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+        <div class="photo-preview-box" id="profile-photo-preview">
+          <% if (profile.photo_path) { %>
+            <img
+              src="/media/profile/<%= encodeURIComponent(profile.photo_path) %>"
+              alt="Foto profil saat ini"
+            />
+          <% } else { %>
+            <span class="muted-small">Belum ada foto</span>
+          <% } %>
+        </div>
+
+        <div class="form-stack">
+          <div class="form-group">
+            <label for="photo">Pilih Foto Baru (JPG, PNG, WEBP — maks 2 MB)</label>
+            <input
+              type="file"
+              id="photo"
+              name="photo"
+              accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+              data-preview-target="profile-photo-preview"
+              required
+            />
+            <span class="form-hint" id="photo-preview-status">Pratinjau akan muncul otomatis setelah Anda memilih gambar.</span>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Simpan Foto Profil</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. Edit Biodata & Kontak -->
+    <section class="card">
+      <h2 class="card-heading">Biodata, Pendidikan &amp; Kontak</h2>
+      <form action="/admin/profil" method="POST" class="form-stack">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="full_name">Nama Lengkap</label>
+            <input type="text" id="full_name" name="full_name" required maxlength="120" value="<%= profile.full_name || '' %>" />
+          </div>
+
+          <div class="form-group">
+            <label for="headline">Headline / Jabatan</label>
+            <input type="text" id="headline" name="headline" required maxlength="180" value="<%= profile.headline || '' %>" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bio">Biodata Singkat</label>
+          <textarea id="bio" name="bio" rows="4" required maxlength="2000"><%= profile.bio || '' %></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="birth_info">Tempat, Tanggal Lahir</label>
+            <input type="text" id="birth_info" name="birth_info" maxlength="120" value="<%= profile.birth_info || '' %>" />
+          </div>
+
+          <div class="form-group">
+            <label for="location">Domisili</label>
+            <input type="text" id="location" name="location" maxlength="120" value="<%= profile.location || '' %>" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="education">Pendidikan</label>
+          <input type="text" id="education" name="education" required maxlength="500" value="<%= profile.education || '' %>" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="email">Email Publik</label>
+            <input type="email" id="email" name="email" required maxlength="120" value="<%= profile.email || '' %>" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Telepon / WhatsApp</label>
+            <input type="text" id="phone" name="phone" maxlength="40" value="<%= profile.phone || '' %>" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="github_url">URL GitHub</label>
+            <input type="url" id="github_url" name="github_url" maxlength="255" placeholder="https://github.com/username" value="<%= profile.github_url || '' %>" />
+          </div>
+
+          <div class="form-group">
+            <label for="linkedin_url">URL LinkedIn</label>
+            <input type="url" id="linkedin_url" name="linkedin_url" maxlength="255" placeholder="https://linkedin.com/in/username" value="<%= profile.linkedin_url || '' %>" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="instagram_url">URL Instagram</label>
+            <input type="url" id="instagram_url" name="instagram_url" maxlength="255" placeholder="https://instagram.com/username" value="<%= profile.instagram_url || '' %>" />
+          </div>
+
+          <div class="form-group">
+            <label for="website_url">URL Website Pribadi</label>
+            <input type="url" id="website_url" name="website_url" maxlength="255" placeholder="https://domainanda.com" value="<%= profile.website_url || '' %>" />
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary">Simpan Biodata &amp; Kontak</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. Kelola Skill -->
+    <section class="card" id="skill-section">
+      <h2 class="card-heading">Daftar Skill</h2>
+
+      <form action="/admin/skills" method="POST" class="form-stack">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="skill_name">Nama Skill</label>
+            <input type="text" id="skill_name" name="name" required maxlength="80" placeholder="Contoh: TypeScript" />
+          </div>
+
+          <div class="form-group">
+            <label for="skill_category">Kategori</label>
+            <input type="text" id="skill_category" name="category" required maxlength="60" placeholder="Contoh: Backend / Frontend / Database" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="skill_level">Tingkat Penguasaan (1–100%)</label>
+            <input type="number" id="skill_level" name="level" required min="1" max="100" value="80" />
+          </div>
+
+          <div class="form-group">
+            <label for="skill_sort">Urutan Tampil (Opsional)</label>
+            <input type="number" id="skill_sort" name="sort_order" min="0" max="999" value="0" />
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary">+ Tambah Skill</button>
+        </div>
+      </form>
+
+      <div class="table-wrap mt-lg">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Skill</th>
+              <th>Kategori</th>
+              <th>Level</th>
+              <th>Urutan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (skills.length === 0) { %>
+              <tr>
+                <td colspan="5" class="muted-text">Belum ada skill terdaftar.</td>
+              </tr>
+            <% } else { %>
+              <% skills.forEach(function(skill) { %>
+                <tr>
+                  <td><strong><%= skill.name %></strong></td>
+                  <td><%= skill.category %></td>
+                  <td><%= skill.level %>%</td>
+                  <td><%= skill.sort_order %></td>
+                  <td>
+                    <form
+                      action="/admin/skills/<%= skill.id %>/hapus"
+                      method="POST"
+                      class="inline-form js-confirm-form"
+                      data-confirm-title="Hapus Skill"
+                      data-confirm-message="Yakin ingin menghapus skill '<%= skill.name %>'?"
+                    >
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                      <button type="submit" class="btn btn-sm btn-danger-outline">Hapus</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }); %>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="modal-backdrop" id="confirm-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+  <div class="modal-dialog confirm-dialog">
+    <h3 class="modal-title" id="confirm-modal-title">Konfirmasi Hapus</h3>
+    <p class="muted-text" id="confirm-modal-message">Apakah Anda yakin ingin menghapus item ini?</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="confirm-cancel-btn">Batal</button>
+      <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

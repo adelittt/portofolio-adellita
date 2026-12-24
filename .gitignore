@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+uploads/profile/*
+uploads/projects/*
+!uploads/profile/.gitkeep
+!uploads/projects/.gitkeep
+*.log
+.DS_Store
