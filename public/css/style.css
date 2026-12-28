@@ -2875,7 +2875,7 @@ body {
   background-size: 100% 100%;
 }
 
-/* Floating Pill Navbar */
+/* Floating Split Navbar (Logo Kiri + Pill Navigasi Tengah + Aksi Kanan) */
 .navbar-float-wrap {
   position: sticky;
   top: 0;
@@ -2883,26 +2883,127 @@ body {
   padding: 0.9rem clamp(1rem, 3vw, 2.8rem) 0.35rem;
 }
 
-.navbar-pill {
+.navbar-split-bar {
   width: 100%;
-  min-height: 58px;
-  padding: 0.45rem 1.4rem;
-  border-radius: 999px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  background: rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 10px 30px rgba(45, 34, 64, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-[data-theme="dark"] .navbar-pill {
-  background: rgba(28, 25, 40, 0.66);
+.nav-brand-pill {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 1.05rem 0.42rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: 0 8px 24px rgba(45, 34, 64, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-brand-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(45, 34, 64, 0.11);
+}
+
+.navbar-center-pill {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 10px 30px rgba(45, 34, 64, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.navbar-center-pill .nav-link {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  color: var(--text-muted);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.navbar-center-pill .nav-link::after {
+  display: none;
+}
+
+.navbar-center-pill .nav-link:hover {
+  color: #321f47;
+  background: rgba(242, 122, 168, 0.1);
+}
+
+.navbar-center-pill .nav-link.is-active {
+  color: #b34272;
+  font-weight: 600;
+  background: rgba(242, 122, 168, 0.18);
+}
+
+.navbar-actions-pill {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(45, 34, 64, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.navbar-actions-pill .icon-btn {
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .nav-brand-pill,
+[data-theme="dark"] .navbar-center-pill,
+[data-theme="dark"] .navbar-actions-pill {
+  background: rgba(28, 25, 40, 0.68);
   border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="dark"] .navbar-center-pill .nav-link:hover {
+  color: #f6f1fb;
+  background: rgba(242, 122, 168, 0.14);
+}
+
+[data-theme="dark"] .navbar-center-pill .nav-link.is-active {
+  color: #f6a6c1;
+  background: rgba(242, 122, 168, 0.22);
+}
+
+@media (max-width: 860px) {
+  .navbar-split-bar {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .navbar-center-pill {
+    display: none;
+  }
+
+  .navbar-actions-pill .nav-hamburger {
+    display: inline-flex;
+  }
 }
 
 .brand-logo-serif {

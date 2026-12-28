@@ -50,8 +50,9 @@
 </div>
 
 <header class="navbar-float-wrap" id="top-nav">
-  <div class="navbar-pill glass-pill">
-    <a href="/" class="brand-logo" aria-label="Beranda Adellita">
+  <div class="navbar-split-bar">
+    <!-- Kiri: Logo Terpisah -->
+    <a href="/" class="brand-logo nav-brand-pill" aria-label="Beranda Adellita">
       <img
         src="/images/logo-adellita.svg"
         alt="Logo Adellita"
@@ -62,13 +63,18 @@
       <span class="brand-logo-serif">Adellita</span>
     </a>
 
-    <nav class="nav-group nav-group-right-links" id="nav-menu" aria-label="Navigasi Utama">
+    <!-- Tengah: Bar Navigasi Center (Terpisah dari Logo) -->
+    <nav class="navbar-center-pill nav-group-center" id="nav-menu" aria-label="Navigasi Utama">
+      <a href="/" class="nav-link">Beranda</a>
       <a href="/tentang" class="nav-link">Tentang</a>
       <a href="/project" class="nav-link">Project</a>
       <a href="/experience" class="nav-link">Experience</a>
       <a href="/skills" class="nav-link">Skills</a>
       <a href="/kontak" class="nav-link">Kontak</a>
+    </nav>
 
+    <!-- Kanan: Tombol Tema & Hamburger Mobile -->
+    <div class="navbar-actions-pill">
       <button
         type="button"
         id="theme-toggle"
@@ -89,7 +95,7 @@
       >
         <span aria-hidden="true">☰</span>
       </button>
-    </nav>
+    </div>
   </div>
 
   <nav class="nav-mobile-drawer glass-panel" id="nav-mobile-drawer" aria-label="Navigasi Seluler">
