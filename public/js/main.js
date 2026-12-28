@@ -405,4 +405,149 @@
       }
     });
   });
+
+  // 9. Experience Curving S-Road Timeline (Dynamic SVG Path + Scroll Progress + Filter)
+  const roadmapStage = document.getElementById('experience-roadmap');
+  const roadmapSvg = document.getElementById('roadmap-svg');
+  const pathBase = document.getElementById('roadmap-path-base');
+  const pathProgress = document.getElementById('roadmap-path-progress');
+  const pathDashes = document.getElementById('roadmap-path-dashes');
+  const chevronsGroup = document.getElementById('roadmap-chevrons');
+  const roadmapRows = Array.from(document.querySelectorAll('.roadmap-row'));
+  const roadmapFilterBtns = Array.from(document.querySelectorAll('.roadmap-filter-btn'));
+  const roadmapCount = document.getElementById('roadmap-count');
+
+  if (roadmapStage && roadmapSvg && pathBase && pathProgress && pathDashes && roadmapRows.length > 0) {
+    let totalRoadLength = 0;
+
+    function buildRoadmapCurve() {
+      const visibleRows = roadmapRows.filter((row) => !row.classList.contains('is-hidden'));
+      const stageRect = roadmapStage.getBoundingClientRect();
+
+      if (roadmapCount) {
+        roadmapCount.textContent = String(visibleRows.length);
+      }
+
+      if (visibleRows.length < 2) {
+        pathBase.setAttribute('d', '');
+        pathProgress.setAttribute('d', '');
+        pathDashes.setAttribute('d', '');
+        if (chevronsGroup) chevronsGroup.replaceChildren();
+        totalRoadLength = 0;
+        return;
+      }
+
+      const points = visibleRows
+        .map((row) => {
+          const pin = row.querySelector('.roadmap-pin');
+          if (!pin) return null;
+          const r = pin.getBoundingClientRect();
+          return {
+            x: r.left - stageRect.left + r.width / 2,
+            y: r.top - stageRect.top + r.height / 2,
+          };
+        })
+        .filter(Boolean);
+
+      if (points.length < 2) return;
+
+      roadmapSvg.setAttribute('viewBox', `0 0 ${Math.max(1, stageRect.width)} ${Math.max(1, stageRect.height)}`);
+
+      let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const dy = p2.y - p1.y;
+        const cp1x = p1.x;
+        const cp1y = p1.y + dy * 0.52;
+        const cp2x = p2.x;
+        const cp2y = p2.y - dy * 0.52;
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+
+      pathBase.setAttribute('d', d);
+      pathProgress.setAttribute('d', d);
+      pathDashes.setAttribute('d', d);
+
+      totalRoadLength = pathProgress.getTotalLength();
+      pathProgress.style.strokeDasharray = `${totalRoadLength}`;
+
+      // Tambahkan penanda panah kecil di tengah tiap segmen kurva
+      if (chevronsGroup) {
+        chevronsGroup.replaceChildren();
+        const segCount = points.length - 1;
+        for (let i = 0; i < segCount; i++) {
+          const midLen = totalRoadLength * ((i + 0.5) / segCount);
+          const pt = pathProgress.getPointAtLength(midLen);
+          const ptAhead = pathProgress.getPointAtLength(Math.min(totalRoadLength, midLen + 6));
+          const angleDeg = (Math.atan2(ptAhead.y - pt.y, ptAhead.x - pt.x) * 180) / Math.PI;
+
+          const ns = 'http://www.w3.org/2000/svg';
+          const g = document.createElementNS(ns, 'g');
+          g.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angleDeg.toFixed(1)})`);
+
+          const circle = document.createElementNS(ns, 'circle');
+          circle.setAttribute('r', '9');
+          circle.setAttribute('class', 'roadmap-chevron-bg');
+
+          const tri = document.createElementNS(ns, 'polygon');
+          tri.setAttribute('points', '-3,-4 4.5,0 -3,4');
+          tri.setAttribute('class', 'roadmap-chevron-arrow');
+
+          g.appendChild(circle);
+          g.appendChild(tri);
+          chevronsGroup.appendChild(g);
+        }
+      }
+
+      updateRoadmapScroll();
+    }
+
+    function updateRoadmapScroll() {
+      if (totalRoadLength <= 0) return;
+      const stageRect = roadmapStage.getBoundingClientRect();
+      const viewportMid = window.innerHeight * 0.62;
+      const rawProgress = (viewportMid - stageRect.top) / Math.max(1, stageRect.height);
+      const clamped = Math.min(1, Math.max(0.08, rawProgress));
+      const offset = totalRoadLength * (1 - clamped);
+      pathProgress.style.strokeDashoffset = `${offset.toFixed(1)}`;
+
+      roadmapRows.forEach((row) => {
+        if (row.classList.contains('is-hidden')) return;
+        const pin = row.querySelector('.roadmap-pin');
+        if (!pin) return;
+        const pinRect = pin.getBoundingClientRect();
+        pin.classList.toggle('is-active', pinRect.top <= viewportMid + 30);
+      });
+    }
+
+    roadmapFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-roadmap-filter') || 'all';
+        roadmapFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+
+        let visibleIdx = 0;
+        roadmapRows.forEach((row) => {
+          const cat = row.getAttribute('data-roadmap-cat') || '';
+          const show = filter === 'all' || cat === filter;
+          row.classList.toggle('is-hidden', !show);
+          if (show) {
+            row.classList.add('is-visible');
+            visibleIdx++;
+          }
+        });
+
+        window.requestAnimationFrame(buildRoadmapCurve);
+      });
+    });
+
+    window.addEventListener('resize', buildRoadmapCurve, { passive: true });
+    window.addEventListener('scroll', updateRoadmapScroll, { passive: true });
+    window.addEventListener('load', buildRoadmapCurve, { once: true });
+    window.setTimeout(buildRoadmapCurve, 200);
+  }
 })();

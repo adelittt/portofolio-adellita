@@ -4630,3 +4630,364 @@ body.is-loaded .hero-stage .binder-sheet {
     display: none;
   }
 }
+
+/* ==========================================================================
+   EXPERIENCE CURVING S-ROAD TIMELINE (ROADMAP)
+   Terinspirasi jalur berkelok dengan garis putus-putus, pin ikon & label tahun
+   ========================================================================== */
+.exp-roadmap-block {
+  margin-top: 2.6rem;
+}
+
+.roadmap-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.roadmap-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.roadmap-filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.roadmap-filter-btn:hover {
+  color: #321f47;
+}
+
+[data-theme="dark"] .roadmap-filter-btn:hover {
+  color: #f3eaf7;
+}
+
+.roadmap-filter-btn.is-active {
+  background: linear-gradient(135deg, #f27aa8 0%, #e588b6 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(232, 118, 166, 0.32);
+}
+
+.roadmap-stage {
+  position: relative;
+  width: 100%;
+  padding: 1.2rem 0 2rem;
+}
+
+.roadmap-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.roadmap-path-base {
+  stroke: rgba(154, 128, 174, 0.28);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+[data-theme="dark"] .roadmap-path-base {
+  stroke: rgba(196, 158, 214, 0.2);
+}
+
+.roadmap-path-progress {
+  stroke-width: 14;
+  stroke-linecap: round;
+  filter: drop-shadow(0 6px 14px rgba(238, 126, 172, 0.34));
+  transition: stroke-dashoffset 0.14s linear;
+}
+
+.roadmap-path-dashes {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2.2;
+  stroke-dasharray: 8 11;
+  stroke-linecap: round;
+}
+
+[data-theme="dark"] .roadmap-path-dashes {
+  stroke: rgba(255, 255, 255, 0.55);
+}
+
+.roadmap-chevron-bg {
+  fill: #321f47;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 1.6;
+}
+
+[data-theme="dark"] .roadmap-chevron-bg {
+  fill: #1b1628;
+  stroke: rgba(242, 122, 168, 0.7);
+}
+
+.roadmap-chevron-arrow {
+  fill: #f6a6c1;
+}
+
+.roadmap-items {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.6rem, 5vw, 4rem);
+}
+
+.roadmap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.roadmap-row.is-hidden {
+  display: none;
+}
+
+.roadmap-pin-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Geser sedikit pin kiri/kanan agar lintasan jalan membentuk lengkungan S seperti referensi */
+.roadmap-row.is-left .roadmap-pin-col {
+  transform: translateX(-28px);
+}
+
+.roadmap-row.is-right .roadmap-pin-col {
+  transform: translateX(28px);
+}
+
+.roadmap-pin {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.94);
+  color: #b35c75;
+  border: 3px solid #f29ec0;
+  box-shadow: 0 8px 22px rgba(179, 92, 117, 0.22);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.35s ease,
+              color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+[data-theme="dark"] .roadmap-pin {
+  background: #221d33;
+  color: #f6a6c1;
+  border-color: rgba(242, 122, 168, 0.55);
+}
+
+.roadmap-pin.is-active {
+  background: linear-gradient(135deg, #f27aa8 0%, #e588b6 100%);
+  color: #ffffff;
+  border-color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 10px 26px rgba(242, 122, 168, 0.42);
+}
+
+.roadmap-year-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.roadmap-row.is-left .roadmap-year-col {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 0.4rem;
+}
+
+.roadmap-row.is-right .roadmap-year-col {
+  align-items: flex-end;
+  text-align: right;
+  padding-right: 0.4rem;
+}
+
+.roadmap-year {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #d86495;
+}
+
+[data-theme="dark"] .roadmap-year {
+  color: #f48bb6;
+}
+
+.roadmap-period-sub {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.roadmap-card {
+  border-radius: 22px;
+  padding: 1.45rem 1.6rem;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-paper);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.roadmap-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.roadmap-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.roadmap-badge-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(50, 31, 71, 0.08);
+  box-shadow: 0 6px 14px rgba(50, 31, 71, 0.08);
+}
+
+.roadmap-badge-icon.tone-rose {
+  color: #d85a8f;
+  background: #fff1f6;
+}
+
+.roadmap-badge-icon.tone-blue {
+  color: #3b74b8;
+  background: #eef5ff;
+}
+
+.roadmap-badge-icon.tone-lavender {
+  color: #7c52a8;
+  background: #f4eeff;
+}
+
+.roadmap-badge-icon.tone-butter {
+  color: #a6821c;
+  background: #fdf8df;
+}
+
+.roadmap-badge-icon.tone-ueu {
+  background: #ffffff;
+  padding: 5px;
+}
+
+.roadmap-badge-icon.tone-ueu img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[data-theme="dark"] .roadmap-badge-icon {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .roadmap-badge-icon.tone-ueu {
+  background: #ffffff;
+}
+
+.roadmap-role {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #2c1c3e;
+  line-height: 1.28;
+}
+
+[data-theme="dark"] .roadmap-role {
+  color: #f6f1fb;
+}
+
+.roadmap-org {
+  margin: 0.18rem 0 0.32rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.roadmap-meta-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #c85284;
+}
+
+[data-theme="dark"] .roadmap-meta-pill {
+  color: #f495bc;
+}
+
+@media (max-width: 860px) {
+  .roadmap-row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    align-items: start;
+  }
+
+  .roadmap-row.is-left .roadmap-pin-col,
+  .roadmap-row.is-right .roadmap-pin-col {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    transform: none;
+    padding-top: 0.25rem;
+  }
+
+  .roadmap-row.is-left .roadmap-year-col,
+  .roadmap-row.is-right .roadmap-year-col {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-start;
+    text-align: left;
+    padding: 0;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .roadmap-row.is-left .roadmap-card,
+  .roadmap-row.is-right .roadmap-card {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .roadmap-year {
+    font-size: 1.55rem;
+  }
+}
