@@ -20,8 +20,8 @@
     revealPage();
   } else {
     const startTime = Date.now();
-    const minDuration = 950;
-    const maxDuration = 2200;
+    const minDuration = 1350;
+    const maxDuration = 2400;
 
     function finishPreloader() {
       const elapsed = Date.now() - startTime;
